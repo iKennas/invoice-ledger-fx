@@ -1,0 +1,16 @@
+{
+  "name": "invoice-ledger-fx",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cross-border invoice ledger with FX conversion, VAT, and Stripe",
+  "workspaces": ["client", "server"],
+  "scripts": {
+    "dev": "concurrently \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w server && npm run build -w client",
+    "test": "npm run test -w server && npm run test -w client",
+    "db:migrate": "npm run db:migrate -w server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
